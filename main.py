@@ -37,10 +37,10 @@ def get_code():
 class LetterEditorPro(get_code()):
     def __init__(self):
         self.find_and_apply_theme()
+        self.apply_icon()
         super().__init__()
 
         self.title("Letter Editor Pro")
-        self.iconbitmap(get_path("logo.ico"))
 
         self.bottom_bar = ctk.CTkFrame(self)
 
@@ -118,6 +118,11 @@ class LetterEditorPro(get_code()):
         path = get_path("code.py")
         path.unlink(missing_ok=True)
         self.close_message()
+
+    def apply_icon(self):
+        path = get_path("logo.ico")
+        if path.exists():
+            self.iconbitmap(get_path("logo.ico"))
 
     def find_and_apply_theme(self):
         path = get_path("theme.json")
