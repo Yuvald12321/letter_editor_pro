@@ -1,8 +1,3 @@
-# /Lib/site-packages/ctk_markdown/ctk_markdown.py
-# 555:37 '✓ Copiado!' -> '✓ Copied!'
-# 557:22 '⎘ Copiar' -> '⎘ Copy'
-# 562:18 '⎘ Copiar' -> '⎘ Copy'
-
 import importlib.util
 import json
 import sys
