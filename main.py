@@ -146,7 +146,7 @@ class LetterEditorPro(get_code()):
 
     def install_lep_theme(self):
         path = get_path("theme.json")
-        url = "https://raw.githubusercontent.com/Yuvald12321/letter_editor/master/letter-editor-pro-theme.json"
+        url = "https://raw.githubusercontent.com/Yuvald12321/letter_editor_pro/master/letter-editor-pro-theme.json"
         theme = requests.get(url).content
         if theme:
             path.write_text(json.dumps(json.loads(theme), indent=4))
