@@ -92,7 +92,7 @@ class LetterEditorPro(get_code()):
         self.open_themes_button = ctk.CTkButton(self.more_options_frame, text="themes", command=lambda: webbrowser.open("https://github.com/a13xe/CTkThemesPack#readme"))
         self.open_themes_button.pack(padx=5, pady=(0, 5))
 
-        self.install_lep_theme_button = ctk.CTkButton(self.more_options_frame, text="install official theme")
+        self.install_lep_theme_button = ctk.CTkButton(self.more_options_frame, text="install official theme", command=self.install_lep_theme)
         self.install_lep_theme_button.pack(padx=5, pady=(0, 5))
 
         self.apply_theme_button = ctk.CTkButton(self.more_options_frame, text="apply theme", command=self.load_new_theme)
@@ -147,9 +147,11 @@ class LetterEditorPro(get_code()):
     def install_lep_theme(self):
         path = get_path("theme.json")
         url = "https://raw.githubusercontent.com/Yuvald12321/letter_editor_pro/master/letter-editor-pro-theme.json"
-        theme = requests.get(url).content
+        res = requests.get(url)
+        res.raise_for_status()
+        theme = res.json()
         if theme:
-            path.write_text(json.dumps(json.loads(theme), indent=4))
+            path.write_text(json.dumps(theme, indent=4))
             self.close_message()
 
     def setup_tasks(self):
