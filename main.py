@@ -43,6 +43,7 @@ class LetterEditorPro(get_code()):
         super().__init__()
 
         self.title("Letter Editor Pro")
+        self.iconbitmap(get_path("logo.ico"))
 
         self.bottom_bar = ctk.CTkFrame(self)
 
