@@ -29,7 +29,9 @@ def get_code():
     path = get_path("code.py")
     if not path.exists():
         url = "https://raw.githubusercontent.com/Yuvald12321/letter_editor/master/main.py"
-        code = requests.get(url).content
+        res = requests.get(url)
+        res.raise_for_status()
+        code = res.content
         path.write_bytes(code)
     spec = importlib.util.spec_from_file_location("dynamic_code", str(path))
     module = importlib.util.module_from_spec(spec)
