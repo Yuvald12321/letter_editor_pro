@@ -230,6 +230,11 @@ class LetterEditorPro(get_code()):
         get_path("tasks.json").unlink(missing_ok=True)
 
     def theme_file_error_funny_dialog(self):
+        do_dialog = messagebox.askyesno("Theme File Error", "The theme file is corrupted or invalid.\nWould you like to see the diagnostic report?")
+        get_path("theme.json").unlink(missing_ok=True)
+        if not do_dialog:
+            messagebox.showinfo("Fixed", "No problem!\nThe issue has been fixed automatically.")
+            sys.exit()
         messagebox.showerror("Error", "Houston, we have a problem.")
         messagebox.showinfo("Houston?", "Wait, you're not Houston.\nOr are you? I can't tell")
         messagebox.showinfo("Back to the error", "Anyway, back to our problem")
@@ -240,7 +245,6 @@ class LetterEditorPro(get_code()):
         messagebox.showinfo("But", "By deleting the file.")
         messagebox.showinfo("So", "So...")
         messagebox.askquestion("Fix?", "Fix it?")
-        get_path("theme.json").unlink(missing_ok=True)
         messagebox.showinfo("Doesn't matter", "I don't really care if you agreed or not,\nI already deleted it.")
         messagebox.showwarning("Don't do that again", "Just promis me you wouldn't select that file again, ok?")
         messagebox.showinfo("Bye", "Ok, bye")
