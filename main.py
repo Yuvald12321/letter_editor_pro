@@ -84,25 +84,25 @@ class LetterEditorPro(get_code()):
         self.more_options_close_button.grid(column=1, row=0)
 
         self.update_button = ctk.CTkButton(self.more_options_frame, text="update", command=self.update)
-        self.update_button.pack(padx=5, pady=(0, 5))
+        self.update_button.pack(padx=5, pady=(0, 5), fill="x")
 
         self.open_themes_button = ctk.CTkButton(self.more_options_frame, text="themes", command=lambda: webbrowser.open("https://github.com/a13xe/CTkThemesPack#readme"))
-        self.open_themes_button.pack(padx=5, pady=(0, 5))
+        self.open_themes_button.pack(padx=5, pady=(0, 5), fill="x")
 
         self.install_lep_theme_button = ctk.CTkButton(self.more_options_frame, text="install official theme", command=self.install_lep_theme)
-        self.install_lep_theme_button.pack(padx=5, pady=(0, 5))
+        self.install_lep_theme_button.pack(padx=5, pady=(0, 5), fill="x")
 
         self.apply_theme_button = ctk.CTkButton(self.more_options_frame, text="apply theme", command=self.load_new_theme)
-        self.apply_theme_button.pack(padx=5, pady=(0, 5))
+        self.apply_theme_button.pack(padx=5, pady=(0, 5), fill="x")
 
         self.delete_theme_button = ctk.CTkButton(self.more_options_frame, text="remove theme", command=self.delete_theme)
-        self.delete_theme_button.pack(padx=5, pady=(0, 5))
+        self.delete_theme_button.pack(padx=5, pady=(0, 5), fill="x")
 
         self.delete_tasks_button = ctk.CTkButton(self.more_options_frame, text="delete all tasks", command=self.delete_tasks)
-        self.delete_tasks_button.pack(padx=5, pady=(0, 5))
+        self.delete_tasks_button.pack(padx=5, pady=(0, 5), fill="x")
 
         self.markdown_help_button = ctk.CTkButton(self.more_options_frame, text="help Markdown", command=lambda: webbrowser.open("https://markdownguide.org/basic-syntax/"))
-        self.markdown_help_button.pack(padx=5, pady=(0, 5))
+        self.markdown_help_button.pack(padx=5, pady=(0, 5), fill="x")
 
         self.more_options_frame.grid(column=1, row=0, rowspan=3, sticky="nsew", padx=(0, 10), pady=10)
 
