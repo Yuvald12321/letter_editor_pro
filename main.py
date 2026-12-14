@@ -83,7 +83,7 @@ class LetterEditorPro(get_code()):
         self.more_options_close_button = ctk.CTkButton(self.more_options_label, text="❌", hover_color="red", width=0, command=self.close_more_options)
         self.more_options_close_button.grid(column=1, row=0)
 
-        self.update_button = ctk.CTkButton(self.more_options_frame, text="update", command=self.update)
+        self.update_button = ctk.CTkButton(self.more_options_frame, text="update", command=self.update_code)
         self.update_button.pack(padx=5, pady=(0, 5), fill="x")
 
         self.open_themes_button = ctk.CTkButton(self.more_options_frame, text="themes", command=lambda: webbrowser.open("https://github.com/a13xe/CTkThemesPack#readme"))
@@ -114,7 +114,7 @@ class LetterEditorPro(get_code()):
         if messagebox.askyesno("success", "the program needs to restart.\ndo you want to close it now?"):
             self.destroy()
 
-    def update(self):
+    def update_code(self):
         path = get_path("code.py")
         path.unlink(missing_ok=True)
         self.close_message()
