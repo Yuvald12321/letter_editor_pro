@@ -11,7 +11,6 @@
 #define MyAppIconLightName "logo-light.ico"
 #define MyAppIconName "logo.ico"
 #define MyAppFileIconName "file logo.ico"
-#define MyAppContextVerb "Letterwrapper"
 
 [Setup]
 AppId={{57076A3A-B75D-4CD6-92F4-EF4B435D84C1}
@@ -56,13 +55,16 @@ Root: HKA; Subkey: "Software\Classes\{#MyAppAssocExt3}"; ValueType: string; Valu
 Root: HKA; Subkey: "Software\Classes\{#MyAppAssocExt3}"; ValueType: string; ValueName: "Content Type"; ValueData: "text/plain"; Flags: uninsdeletevalue
 Root: HKA; Subkey: "Software\Classes\{#MyAppAssocKey}\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppFileIconName}"""; Flags: uninsdeletekey
 Root: HKA; Subkey: "Software\Classes\{#MyAppAssocKey}\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""
+Root: HKA; Subkey: "Software\Classes\*\shell\Letterwrapper"; ValueType: string; ValueName: ""; ValueData: "&Letter this"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\*\shell\Letterwrapper"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\{#MyAppIconName}"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\*\shell\Letterwrapper\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""; Flags: uninsdeletekey
 
 [Icons]
 Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\{#MyAppIconName}"
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon; IconFilename: "{app}\{#MyAppIconName}"
 
 [Run]
-Filename: "{app}\{#MyAppExeName}"; Description: "Launch {#MyAppName}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
 
 [Code]
 const
@@ -81,15 +83,6 @@ var
   LightPreviewIcon: THandle;
   DarkPreviewWindow: THandle;
   LightPreviewWindow: THandle;
-
-const
-  { Keep this list to formats that are normally plain text.  Registry verbs
-    cannot inspect a file's bytes or determine its character encoding. }
-  TextFileExtensions =
-    '.txt,.text,.md,.markdown,.rst,.log,.csv,.tsv,.json,.xml,.yaml,.yml,' +
-    '.ini,.cfg,.conf,.toml,.properties,.py,.pyw,.html,.htm,.xhtml,.css,' +
-    '.js,.mjs,.cjs,.ts,.tsx,.jsx,.java,.c,.h,.cpp,.cxx,.cc,.hpp,.cs,' +
-    '.go,.rs,.rb,.php,.pl,.sh,.ps1,.bat,.cmd,.sql,.r,.lua,.vb,.let,.letter';
 
 function CreateWindowEx(
   dwExStyle: DWORD; lpClassName, lpWindowName: String; dwStyle: DWORD;
@@ -151,53 +144,4 @@ end;
 function IsDarkIconSelected: Boolean;
 begin
   Result := DarkIconRadio.Checked;
-end;
-
-procedure RegisterTextFileContextMenu;
-var
-  Extensions: TArrayOfString;
-  I: Integer;
-  VerbKey: String;
-begin
-  Extensions := StringSplit(TextFileExtensions, ',');
-  for I := 0 to GetArrayLength(Extensions) - 1 do begin
-    VerbKey := 'Software\Classes\SystemFileAssociations\' + Extensions[I] +
-      '\shell\{#MyAppContextVerb}';
-    RegWriteStringValue(HKA, VerbKey, '', '&Letter this');
-    RegWriteStringValue(HKA, VerbKey, 'Icon',
-      ExpandConstant('{app}\{#MyAppIconName}'));
-    RegWriteStringValue(HKA, VerbKey + '\command', '',
-      '"' + ExpandConstant('{app}\{#MyAppExeName}') + '" "%1"');
-  end;
-end;
-
-procedure UnregisterTextFileContextMenu;
-var
-  Extensions: TArrayOfString;
-  I: Integer;
-begin
-  Extensions := StringSplit(TextFileExtensions, ',');
-  for I := 0 to GetArrayLength(Extensions) - 1 do
-    RegDeleteKeyIncludingSubkeys(HKA,
-      'Software\Classes\SystemFileAssociations\' + Extensions[I] +
-      '\shell\{#MyAppContextVerb}');
-end;
-
-procedure CurStepChanged(CurStep: TSetupStep);
-begin
-  if CurStep = ssInstall then begin
-    { Remove the pre-1.0 all-files verb when upgrading. }
-    RegDeleteKeyIncludingSubkeys(HKA,
-      'Software\Classes\*\shell\{#MyAppContextVerb}');
-    RegisterTextFileContextMenu;
-  end;
-end;
-
-procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
-begin
-  if CurUninstallStep = usUninstall then begin
-    UnregisterTextFileContextMenu;
-    RegDeleteKeyIncludingSubkeys(HKA,
-      'Software\Classes\*\shell\{#MyAppContextVerb}');
-  end;
 end;
